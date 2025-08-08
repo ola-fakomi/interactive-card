@@ -5,7 +5,36 @@ const formSection = document.getElementById('card-Comp');
 const confirmationMessage = document.getElementById('confirmationMessage');
 const continueBtn = document.getElementById('continueBtn');
 
+// Card preview elements
+const previewName = document.getElementById('preview-name');
+const previewNumber = document.getElementById('preview-number');
+const previewMonth = document.getElementById('preview-month');
+const previewYear = document.getElementById('preview-year');
+const previewCvc = document.getElementById('preview-cvc');
 
+// Real-time input updates
+document.getElementById("cardName").addEventListener("input", function (e) {
+    previewName.textContent = e.target.value || "Jane Appleseed";
+});
+
+document.getElementById("cardNumber").addEventListener("input", function (e) {
+    let input = e.target.value.replace(/\D/g, '').substring(0, 16);
+    input = input.replace(/(.{4})/g, '$1 ').trim();
+    e.target.value = input;
+    previewNumber.textContent = input || "0000 0000 0000 0000";
+});
+
+document.getElementById("expMonth").addEventListener("input", function (e) {
+    previewMonth.textContent = e.target.value || "00";
+});
+
+document.getElementById("expYear").addEventListener("input", function (e) {
+    previewYear.textContent = e.target.value || "00";
+});
+
+document.getElementById("cvc").addEventListener("input", function (e) {
+    previewCvc.textContent = e.target.value || "000";
+});
 
 form.addEventListener('submit', function (e) {
 
@@ -100,6 +129,15 @@ document.getElementById("cardNumber").addEventListener("input", function (e) {
 continueBtn.addEventListener('click', function () {
     confirmationMessage.style.display = 'none';
     formSection.style.display = 'flex';
+
+    // Reset preview to defaults
+    previewName.textContent = "Jane Appleseed";
+    previewNumber.textContent = "0000 0000 0000 0000";
+    previewMonth.textContent = "00";
+    previewYear.textContent = "00";
+    previewCvc.textContent = "000";
+
+
   });
 
 
